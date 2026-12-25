@@ -60,7 +60,7 @@ export default function Skills() {
       <div className="container-wide">
         <SectionHeading
           eyebrow={t.eyebrow}
-          index="03"
+          index="05"
           title={
             <>
               {t.title[0]}

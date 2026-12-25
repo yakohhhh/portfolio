@@ -87,7 +87,7 @@ export default function Navbar({ visible }: { visible: boolean }) {
         <nav className="container-wide flex h-12 items-center justify-between">
           <button
             onClick={() => go('accueil')}
-            className={`flex items-center gap-2.5 font-display text-[16px] font-semibold tracking-[-0.03em] transition-colors ${
+            className={`flex items-center gap-2.5 whitespace-nowrap font-display text-[16px] font-semibold tracking-[-0.03em] transition-colors ${
               dark ? 'text-white' : 'text-ink'
             }`}
             aria-label={t.home}
@@ -96,12 +96,12 @@ export default function Navbar({ visible }: { visible: boolean }) {
             {profile.name}
           </button>
 
-          <ul className="hidden items-center gap-8 lg:flex">
+          <ul className="hidden items-center gap-5 lg:flex xl:gap-8">
             {navLinks.map((l) => (
               <li key={l.id}>
                 <button
                   onClick={() => go(l.id)}
-                  className={`text-[13px] tracking-[-0.01em] transition-colors ${
+                  className={`whitespace-nowrap text-[13px] tracking-[-0.01em] transition-colors ${
                     active === l.id
                       ? dark
                         ? 'text-white'
@@ -122,7 +122,7 @@ export default function Navbar({ visible }: { visible: boolean }) {
             <a
               href={profile.cv}
               download
-              className="hidden rounded-full bg-build-ink px-3.5 py-1 text-[13px] text-white transition-colors hover:bg-build-hover sm:inline-flex"
+              className="hidden whitespace-nowrap rounded-full bg-build-ink px-3.5 py-1 text-[13px] text-white transition-colors hover:bg-build-hover sm:inline-flex"
             >
               {t.cv}
             </a>

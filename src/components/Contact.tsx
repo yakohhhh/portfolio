@@ -78,7 +78,7 @@ export default function Contact() {
       <div className="container-narrow relative text-center">
         <Reveal className="flex flex-col items-center gap-6">
           <Mark size={56} />
-          <Label index="06" dark>
+          <Label index="08" dark>
             {t.eyebrow}
           </Label>
         </Reveal>

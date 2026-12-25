@@ -616,8 +616,66 @@
 /* ============================================================
    Accessibilité : mouvement réduit
    ============================================================ */
+/* Fenêtre « Confidentialité » */
+.privacy-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.privacy-dialog[open] {
+  animation: dialog-in 0.35s var(--ease-out-expo);
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+
+/* SkillFang : le masque barre chaque valeur du client et pose son pseudonyme */
+.mask-real::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 54%;
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.mask-arrow,
+.mask-alias,
+.mask-foot {
+  opacity: 0;
+  transform: translateX(-6px);
+}
+.is-in .mask-real {
+  animation: mask-dim 0.45s ease both;
+  animation-delay: calc(var(--i, 0) * 380ms + 500ms);
+}
+.is-in .mask-real::after {
+  animation: mask-strike 0.45s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 380ms + 500ms);
+}
+.is-in .mask-arrow {
+  animation: mask-pop 0.4s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 380ms + 700ms);
+}
+.is-in .mask-alias {
+  animation: mask-pop 0.5s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 380ms + 820ms);
+}
+.is-in .mask-foot {
+  animation: mask-pop 0.6s var(--ease-out-expo) both;
+  animation-delay: 2.9s;
+}
+@keyframes mask-strike { to { transform: scaleX(1); } }
+@keyframes mask-dim { to { color: rgba(255, 255, 255, 0.38); } }
+@keyframes mask-pop { to { opacity: 1; transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .mask-arrow, .mask-alias, .mask-foot { opacity: 1 !important; transform: none !important; }
+  .mask-real { color: rgba(255, 255, 255, 0.38) !important; }
+  .mask-real::after { transform: none !important; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
