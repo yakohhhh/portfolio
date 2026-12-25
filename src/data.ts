@@ -52,6 +52,9 @@ export type Project = {
 
 type IntroLine = { text: string; tone?: 'build' | 'break' }
 
+/** Élément de la bande « Sur l’établi » (le tag choisit la couleur, voir Workbench.tsx). */
+export type WorkbenchItem = { tag: Project['tag']; status: string; title: string; text: string; stack: string[] }
+
 const projectLinks = {
   portcullis: { demo: '', code: 'https://github.com/yakohhhh/portcullis' },
   latent: { demo: '', code: 'https://github.com/yakohhhh/Latent-DFIR' },
@@ -191,7 +194,7 @@ const fr = {
         tag: 'secure',
         status: 'En cours',
         title: 'Audit de forensic readiness',
-        text: 'La télémétrie Windows et Active Directory suffira-t-elle pour enquêter le jour de l’incident ? Le socle, en lecture seule et hors ligne, est livré et testé sur 5 versions de Python ; les premiers contrôles arrivent.',
+        text: 'La télémétrie Windows et Active Directory suffira-t-elle pour enquêter le jour de l’incident ? Le socle, en lecture seule et hors ligne, est livré et testé sur 5 versions de Python ; les premiers contrôles arrivent.',
         stack: ['Python', 'Windows', 'Active Directory'],
       },
       {
@@ -222,7 +225,7 @@ const fr = {
         text: 'Il flashe et vérifie seul les 15 étapes du firmware d’un capteur de qualité de l’air, sur Windows, macOS et Linux : 15/15 sur carte réelle.',
         stack: ['ESP32', 'Python', 'PlatformIO'],
       },
-    ],
+    ] as WorkbenchItem[],
   },
 
   /* Confidentialité & mentions légales (fenêtre ouverte depuis le pied de page).
@@ -370,7 +373,7 @@ const fr = {
       title: 'Portcullis.',
       kicker: 'Code source public · Python',
       description:
-        'Auditeur de sécurité pour infrastructures auto-hébergées. Il croise vos fichiers docker-compose avec la configuration du reverse proxy, détermine ce que chaque service expose vraiment (interne, LAN ou Internet), applique 12 règles appuyées sur une base de 92 applications et rend un rapport noté de A à F, correctifs proposés en patch. 292 tests, 100 % local par défaut.',
+        'Auditeur de sécurité pour infrastructures auto-hébergées : il croise vos fichiers docker-compose avec la configuration du reverse proxy pour savoir ce que chaque service expose vraiment (interne, LAN ou Internet), puis rend un rapport noté de A à F, correctifs fournis en patch. 12 règles, 292 tests, 100 % local par défaut.',
       tags: ['Python', 'Docker Compose', 'Traefik · Caddy · nginx', 'Trivy', 'DevSecOps'],
       tag: 'break',
       status: 'source-available',
@@ -381,8 +384,8 @@ const fr = {
       title: 'Prestige Bottles.',
       kicker: 'Projet EPITECH · Équipe de 6 · Démo en ligne',
       description:
-        'Estimation de caves à vin fondée uniquement sur des ventes réellement conclues : une fourchette de prix par bouteille, des scores de confiance et de liquidité, et « données insuffisantes » sous 3 ventes comparables. Dans l’équipe, j’ai mis en place la CI/CD, la CSP à nonce et les comptes Supabase, durci l’anti brute-force, et je porte le pipeline de données sourcées.',
-      tags: ['Next.js', 'NestJS', 'Supabase · PostgreSQL', 'OCR', 'GitHub Actions'],
+        'Estimation de caves à vin fondée uniquement sur des ventes réellement conclues : fourchette de prix, scores de confiance et de liquidité, « données insuffisantes » sous 3 ventes comparables. J’y ai mis en place la CI/CD, la CSP à nonce, les comptes Supabase et l’anti brute-force, et je porte le pipeline de données sourcées.',
+      tags: ['Next.js', 'NestJS', 'Supabase', 'OCR', 'GitHub Actions'],
       tag: 'build',
       status: 'team',
       visual: 'valuation',
@@ -469,7 +472,7 @@ const fr = {
     },
     hero: {
       aria: 'Présentation',
-      announce: 'Nouveau : SkillFang est en ligne',
+      announce: 'Nouveau : SkillFang est en ligne',
       contact: 'Me contacter',
       cv: 'Télécharger le CV',
       photoAlt: 'Ayman Mazroui, micro en main, sur scène devant un écran géant',
@@ -882,7 +885,7 @@ const en: Content = {
       title: 'Portcullis.',
       kicker: 'Source-available · Python',
       description:
-        'Security auditor for self-hosted infrastructures. It cross-checks your docker-compose files against the reverse-proxy configuration, works out what each service really exposes (internal, LAN or Internet), runs 12 checks backed by a 92-app knowledge base and produces an A-to-F report, with suggested fixes as patches. 292 tests, local-only by default.',
+        'Security auditor for self-hosted infrastructure: it cross-checks your docker-compose files against the reverse proxy config to work out what each service really exposes (internal, LAN or Internet), then returns an A-to-F graded report with fixes as patches. 12 rules, 292 tests, 100% local by default.',
       tags: ['Python', 'Docker Compose', 'Traefik · Caddy · nginx', 'Trivy', 'DevSecOps'],
       tag: 'break',
       status: 'source-available',
@@ -893,8 +896,8 @@ const en: Content = {
       title: 'Prestige Bottles.',
       kicker: 'EPITECH project · Team of 6 · Live demo',
       description:
-        'Wine cellar valuation built only on sales that actually closed: a price range per bottle, confidence and liquidity scores, and “insufficient data” below 3 comparable sales. On the team, I set up the CI/CD, the nonce-based CSP and Supabase accounts, hardened the brute-force protection, and own the sourced data pipeline.',
-      tags: ['Next.js', 'NestJS', 'Supabase · PostgreSQL', 'OCR', 'GitHub Actions'],
+        'Wine cellar valuation built only on sales that actually closed: a price range, confidence and liquidity scores, and “insufficient data” below 3 comparable sales. I set up the CI/CD, the nonce-based CSP, Supabase accounts and brute-force protection, and own the sourced data pipeline.',
+      tags: ['Next.js', 'NestJS', 'Supabase', 'OCR', 'GitHub Actions'],
       tag: 'build',
       status: 'team',
       visual: 'valuation',

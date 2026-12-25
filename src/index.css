@@ -395,41 +395,6 @@
 /* ============================================================
    Visuels des projets
    ============================================================ */
-.orb {
-  background: radial-gradient(circle at 35% 30%, #9cc3ff 0%, #2f7bff 24%, #a35bff 50%, #ff3d5a 72%, transparent 74%);
-  filter: blur(2px);
-  animation: orb-spin 14s linear infinite;
-}
-@keyframes orb-spin {
-  to { transform: rotate(360deg); }
-}
-.ring {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  position: absolute;
-  inset: 0;
-  margin: auto;
-}
-.ring-pulse {
-  animation: ring-pulse 4s var(--ease-brand) infinite;
-}
-@keyframes ring-pulse {
-  0% { transform: scale(0.6); opacity: 0; }
-  30% { opacity: 0.6; }
-  100% { transform: scale(1.35); opacity: 0; }
-}
-.shimmer {
-  background: linear-gradient(90deg, #67676f 0%, #ffffff 45%, #67676f 90%);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 3.2s linear infinite;
-}
-@keyframes shimmer {
-  from { background-position: 120% 0; }
-  to { background-position: -120% 0; }
-}
 .scanline {
   animation: scan 3.6s var(--ease-brand) infinite;
 }
@@ -613,9 +578,6 @@
   50% { opacity: 0; }
 }
 
-/* ============================================================
-   Accessibilité : mouvement réduit
-   ============================================================ */
 /* Fenêtre « Confidentialité » */
 .privacy-dialog::backdrop {
   background: rgba(0, 0, 0, 0.62);
@@ -671,6 +633,9 @@
 @keyframes mask-dim { to { color: rgba(255, 255, 255, 0.38); } }
 @keyframes mask-pop { to { opacity: 1; transform: none; } }
 
+/* ============================================================
+   Accessibilité : mouvement réduit
+   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .mask-arrow, .mask-alias, .mask-foot { opacity: 1 !important; transform: none !important; }

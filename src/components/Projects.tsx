@@ -19,7 +19,9 @@ const STATUS = {
   team: { dot: 'bg-build-light' },
 }
 
-function ProjectCard({ p, index }: { p: Project; index: number }) {
+/* pinned : carte de la galerie horizontale, de hauteur fixe. Sur les écrans peu
+   hauts, on y masque les étiquettes pour que liens et statut restent visibles. */
+function ProjectCard({ p, index, pinned = false }: { p: Project; index: number; pinned?: boolean }) {
   const Visual = VISUALS[p.visual]
   const tag = TAGS[p.tag]
   const status = STATUS[p.status]
@@ -29,7 +31,7 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
       <div className="relative h-[320px] shrink-0 sm:h-[380px] lg:order-2 lg:h-auto lg:flex-1">
         <Visual />
       </div>
-      <div className="flex flex-col justify-between p-7 sm:p-9 lg:w-[44%] lg:shrink-0">
+      <div className={`flex flex-col justify-between p-7 sm:p-9 lg:w-[48%] lg:shrink-0 xl:w-[44%] ${pinned ? '[@media(max-height:820px)]:p-7' : ''}`}>
         <div>
           <div className="label flex items-center gap-3">
             <span className="text-white/30">{String(index + 1).padStart(2, '0')}</span>
@@ -45,14 +47,14 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
           <p className="mt-3 text-[15.5px] leading-relaxed text-[#a7a7ae]">{p.description}</p>
         </div>
         <div className="mt-6">
-          <div className="flex flex-wrap gap-1.5">
+          <div className={`flex flex-wrap gap-1.5 ${pinned ? '[@media(max-height:820px)]:hidden' : ''}`}>
             {p.tags.map((t) => (
               <span key={t} className="chip bg-white/[0.07] !px-3 !py-1 !text-[12.5px] text-white/80">
                 {t}
               </span>
             ))}
           </div>
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
+          <div className={`mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px] ${pinned ? '[@media(max-height:820px)]:mt-0' : ''}`}>
             {p.links.demo && (
               <a href={p.links.demo} target="_blank" rel="noreferrer" className="btn-primary !py-2.5 !text-[15px]">
                 {t.demo} <Icon name="arrowUpRight" size={15} />
@@ -166,7 +168,7 @@ function PinnedGallery() {
         >
           {projects.map((p, i) => (
             <div key={p.title} className="h-[min(64vh,600px)] w-[min(80vw,1080px)] shrink-0 will-change-transform">
-              <ProjectCard p={p} index={i} />
+              <ProjectCard p={p} index={i} pinned />
             </div>
           ))}
           <div className="h-[min(64vh,600px)] w-[min(32vw,380px)] shrink-0 will-change-transform">
@@ -186,7 +188,7 @@ function PinnedGallery() {
 export default function Projects() {
   const { projects, ui } = useContent()
   const t = ui.projects
-  const pinned = useMediaQuery('(min-width: 1024px) and (min-height: 640px)')
+  const pinned = useMediaQuery('(min-width: 1024px) and (min-height: 700px)')
   return (
     <section id="projets" data-nav="dark" className="on-dark relative bg-black py-24 lg:py-16">
       {pinned ? (
