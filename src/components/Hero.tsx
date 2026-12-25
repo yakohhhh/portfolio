@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useContent } from '../i18n'
-import { Break, Build, Icon, Label, ease, lerp, range, useScrollScene } from './ui'
+import { Break, Build, Icon, ease, lerp, range, useScrollScene } from './ui'
 
 /**
  * Scène d'ouverture « keynote » :
@@ -136,10 +136,21 @@ export default function Hero({ ready }: { ready: boolean }) {
         <div ref={headline} className="relative z-10 pt-[max(96px,13vh)] text-center will-change-transform">
           <div className="container-narrow">
             <div className="hero-enter flex justify-center" style={{ ['--d' as string]: '0s' }}>
-              <Label dark>
-                {tx.label}
-                <span className="hidden sm:inline">{tx.labelYear}</span>
-              </Label>
+              <a
+                href="#skillfang"
+                onClick={(e) => {
+                  e.preventDefault()
+                  go('skillfang')
+                }}
+                className="group inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.06] py-1.5 pl-3 pr-2.5 text-[13.5px] text-white/80 backdrop-blur transition-colors hover:border-white/25 hover:text-white"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="ping absolute inline-flex h-full w-full rounded-full bg-[#4f8dff] opacity-70" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#4f8dff]" />
+                </span>
+                {tx.announce}
+                <Icon name="chevronRight" size={14} className="text-white/50 transition-transform group-hover:translate-x-0.5" />
+              </a>
             </div>
             <h1
               className="hero-enter headline-xl mt-3 font-display font-semibold text-white"

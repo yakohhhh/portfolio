@@ -386,20 +386,75 @@ export function VisualShield() {
   )
 }
 
-/* ---------- Prochaine release : orbe ---------- */
-export function VisualOrb() {
-  const soon = useContent().ui.projects.visuals.soon
+/* ---------- Prestige Bottles : estimation sur ventes conclues (exemple fictif) ---------- */
+export function VisualValuation() {
+  const [ref, inView] = useInView<HTMLDivElement>(0.25)
+  const v = useContent().ui.projects.visuals.valuation
+  // Prix de ventes conclues comparables (fictifs), placés sur la fourchette 90-190.
+  const sales = [112, 118, 124, 127, 131, 133, 138, 141, 144, 149, 152, 156, 158, 163]
+  const pos = (x: number) => `${((x - 90) / 100) * 100}%`
   return (
-    <div className="relative h-full w-full overflow-hidden">
-      <div className="dot-grid absolute inset-0 opacity-40 [mask-image:radial-gradient(circle_at_center,black,transparent_70%)]" />
-      <div className="absolute left-1/2 top-1/2 h-[min(56%,320px)] aspect-square -translate-x-1/2 -translate-y-1/2">
-        <div className="ring ring-pulse h-full w-full" />
-        <div className="ring ring-pulse h-full w-full" style={{ animationDelay: '1.3s' }} />
-        <div className="ring ring-pulse h-full w-full" style={{ animationDelay: '2.6s' }} />
-        <div className="orb absolute inset-[18%] rounded-full" />
-        <div className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle_at_50%_50%,transparent_40%,rgba(0,0,0,0.55)_100%)]" />
+    <div ref={ref} className={`relative flex h-full w-full items-center justify-center overflow-hidden p-5 sm:p-8 ${inView ? 'is-in' : ''}`}>
+      <div
+        className="pointer-events-none absolute -left-16 -top-20 h-80 w-80 rounded-full opacity-35 blur-3xl"
+        style={{ background: 'radial-gradient(circle, #2f7bff, transparent 70%)' }}
+      />
+      <div className="seq relative w-full max-w-[480px] space-y-3">
+        <div style={i(0)} className="rounded-2xl border border-white/10 bg-[#0b0b0d] p-5 shadow-2xl">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <svg viewBox="0 0 24 24" className="h-9 w-9 text-[#6ea2ff]" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+                <path d="M10 2h4v4.5c0 1.2 2.5 2.6 2.5 6V21a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-8.5c0-3.4 2.5-4.8 2.5-6z" />
+                <path d="M7.5 13.5h9M7.5 18h9" opacity="0.5" />
+              </svg>
+              <span className="text-[13.5px] text-white/85">{v.bottle}</span>
+            </div>
+            <span className="rounded-full bg-white/[0.07] px-2 py-0.5 font-mono text-[10px] text-white/45">{v.sample}</span>
+          </div>
+          <p className="mt-5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/40">{v.range}</p>
+          <p className="mt-1 font-display text-[clamp(28px,3vw,38px)] font-semibold tracking-[-0.04em] text-white">
+            {v.price}
+          </p>
+          {/* Fourchette + ventes conclues */}
+          <div className="relative mt-4 h-8">
+            <div className="absolute inset-x-0 top-1/2 h-px bg-white/10" />
+            <div
+              className="bar-fill absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#2f7bff] to-[#00b2ff]"
+              style={{ left: pos(120), width: '40%' }}
+            />
+            {sales.map((x, k) => (
+              <span
+                key={k}
+                className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#0b0b0d] bg-white/80"
+                style={{ left: pos(x) }}
+              />
+            ))}
+          </div>
+          <p className="mt-1 text-[12px] text-white/45">
+            <span className="text-white/80">14</span> {v.sales}
+          </p>
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            {[
+              { label: v.confidence, value: v.confidenceValue, w: '82%' },
+              { label: v.liquidity, value: v.high, w: '74%' },
+            ].map((m) => (
+              <div key={m.label}>
+                <div className="flex items-baseline justify-between text-[12px]">
+                  <span className="text-white/45">{m.label}</span>
+                  <span className="text-white/85">{m.value}</span>
+                </div>
+                <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/10">
+                  <div className="bar-fill h-full rounded-full bg-[#6ea2ff]" style={{ width: m.w }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div style={i(1)} className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#0b0b0d]/80 px-5 py-3.5">
+          <span className="text-[13px] text-white/55">{v.rare}</span>
+          <span className="rounded-full bg-[#ff8a3d]/15 px-2.5 py-1 font-mono text-[10.5px] text-[#ffab70]">{v.insufficient}</span>
+        </div>
       </div>
-      <p className="shimmer label absolute inset-x-0 bottom-[9%] text-center !tracking-[0.3em]">{soon}</p>
     </div>
   )
 }
@@ -411,5 +466,5 @@ export const VISUALS = {
   flow: VisualFlow,
   devices: VisualDevices,
   shield: VisualShield,
-  orb: VisualOrb,
+  valuation: VisualValuation,
 }

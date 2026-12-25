@@ -10,7 +10,7 @@ export default function Certifications() {
       <div className="container-wide">
         <SectionHeading
           eyebrow={t.eyebrow}
-          index="05"
+          index="07"
           title={
             <>
               {t.title[0]}
@@ -64,7 +64,11 @@ export default function Certifications() {
           ))}
         </div>
 
-        <Reveal className="mt-8 text-center">
+        <Reveal className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-6">
+          <span className="inline-flex items-center gap-2 rounded-full bg-silver px-4 py-2 text-[15px] font-medium text-ink">
+            <Icon name="flag" size={16} className="text-break-ink" />
+            {t.rank}
+          </span>
           <a href={site.socials.tryhackme} target="_blank" rel="noreferrer" className="link-brand text-[17px]">
             {t.profile} <Icon name="chevronRight" size={16} />
           </a>

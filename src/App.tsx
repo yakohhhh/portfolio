@@ -4,7 +4,9 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Manifesto from './components/Manifesto'
 import About from './components/About'
+import SkillFang from './components/SkillFang'
 import Projects from './components/Projects'
+import Workbench from './components/Workbench'
 import Skills from './components/Skills'
 import Experience from './components/Experience'
 import Certifications from './components/Certifications'
@@ -38,7 +40,9 @@ export default function App() {
         <Hero ready={ready && mounted} />
         <Manifesto />
         <About />
+        <SkillFang />
         <Projects />
+        <Workbench />
         <Skills />
         <Experience />
         <Certifications />

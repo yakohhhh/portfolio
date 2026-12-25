@@ -68,7 +68,7 @@ export default function Experience() {
       <div className="container-wide">
         <SectionHeading
           eyebrow={t.eyebrow}
-          index="04"
+          index="06"
           title={
             <>
               {t.title[0]}

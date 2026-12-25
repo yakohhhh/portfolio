@@ -13,9 +13,10 @@ const TAGS = {
 
 const STATUS = {
   'open-source': { dot: 'bg-[#30d158]' },
+  'source-available': { dot: 'bg-[#30d158]' },
   wip: { dot: 'bg-break-2' },
   pro: { dot: 'bg-[#30d158]' },
-  soon: { dot: 'bg-break-2' },
+  team: { dot: 'bg-build-light' },
 }
 
 function ProjectCard({ p, index }: { p: Project; index: number }) {
@@ -147,7 +148,7 @@ function PinnedGallery() {
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-12">
         <div className="container-wide mb-8 flex items-end justify-between gap-8 xl:mb-10">
           <div>
-            <Label index="02" dark>
+            <Label index="03" dark>
               {t.eyebrow}
             </Label>
             <h2 className="headline-l mt-4 text-white">
@@ -193,7 +194,7 @@ export default function Projects() {
       ) : (
         <div className="container-wide">
           <Reveal>
-            <Label index="02" dark>
+            <Label index="03" dark>
               {t.eyebrow}
             </Label>
           </Reveal>

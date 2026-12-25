@@ -1,5 +1,6 @@
 import { useContent } from '../i18n'
 import LangSwitch from './LangSwitch'
+import PrivacyLink from './Privacy'
 import { Icon, Mark, Reveal } from './ui'
 
 export default function Footer() {
@@ -53,9 +54,12 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <p className="label mt-8 !text-[11px] text-white/30">
-          © {new Date().getFullYear()} {profile.name} · {t.madeIn}
-        </p>
+        <div className="label mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 !text-[11px] text-white/30">
+          <span>
+            © {new Date().getFullYear()} {profile.name} · {t.madeIn}
+          </span>
+          <PrivacyLink className="uppercase tracking-[inherit] text-white/45" />
+        </div>
       </div>
     </footer>
   )

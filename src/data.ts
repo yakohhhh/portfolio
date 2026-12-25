@@ -20,6 +20,7 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/ayman-mazroui-1b13ab2b6/',
     tryhackme: 'https://tryhackme.com/p/aymanepitech',
   },
+  skillfang: 'https://skillfang.com',
   cv: '/CV-Ayman-Mazroui.pdf',
   photos: {
     hero: '/images/ayman-hero.webp',
@@ -31,8 +32,8 @@ export const site = {
 }
 
 /* ---- Compétences techniques (identiques dans les deux langues) ------------ */
-export const devStack = ['NestJS', 'React', 'Ionic', 'PostgreSQL', 'TypeScript', 'JavaScript', 'Python', 'Lua', 'Docker', 'CI/CD']
-export const cyberStack = ['Nmap', 'Burp Suite', 'Gobuster', 'Nikto', 'SQLMap', 'Wireshark', 'Tcpdump', 'Zeek', 'OWASP Top 10', 'MITRE ATT&CK']
+export const devStack = ['TypeScript', 'React', 'Next.js', 'NestJS', 'Ionic', 'PostgreSQL', 'Python', 'Rust', 'Docker', 'Cloudflare Workers', 'MCP', 'CI/CD']
+export const cyberStack = ['Burp Suite', 'Nmap', 'Hydra', 'SQLMap', 'Wireshark', 'Zeek', 'Snort', 'Wazuh', 'Splunk', 'Cortex XSOAR', 'OWASP Top 10', 'MITRE ATT&CK']
 
 /* ---- Types ----------------------------------------------------------------- */
 /* tag    : 'build' | 'break' | 'secure' : la couleur d'identité de la carte.
@@ -44,8 +45,8 @@ export type Project = {
   description: string
   tags: string[]
   tag: 'build' | 'break' | 'secure'
-  status: 'open-source' | 'wip' | 'pro' | 'soon'
-  visual: 'terminal' | 'timeline' | 'dashboard' | 'flow' | 'devices' | 'shield' | 'orb'
+  status: 'open-source' | 'source-available' | 'wip' | 'pro' | 'team'
+  visual: 'terminal' | 'timeline' | 'dashboard' | 'flow' | 'devices' | 'shield' | 'valuation'
   links: { demo: string; code: string; more?: string }
 }
 
@@ -56,9 +57,8 @@ const projectLinks = {
   latent: { demo: '', code: 'https://github.com/yakohhhh/Latent-DFIR' },
   sofelk: { demo: '', code: '', more: 'https://github.com/philhagen/sof-elk' },
   soar: { demo: '', code: 'https://github.com/yakohhhh/playbook-soar' },
+  prestige: { demo: 'https://prestige-bottles.vercel.app', code: 'https://github.com/yakohhhh/PrestigeBottles' },
   none: { demo: '', code: '' },
-  // TODO : lien de la démo / du dépôt de ta prochaine release
-  next: { demo: '', code: '' },
 }
 
 const certificationsBase = [
@@ -87,7 +87,7 @@ const fr = {
   meta: {
     title: 'Ayman Mazroui · Développeur DevSecOps & Cybersécurité',
     description:
-      "Portfolio d'Ayman Mazroui, développeur DevSecOps et étudiant en cybersécurité à EPITECH Strasbourg. NestJS, React, pentest, CTF & sécurité offensive.",
+      "Portfolio d'Ayman Mazroui, développeur DevSecOps et étudiant en cybersécurité à EPITECH Strasbourg, créateur de SkillFang. NestJS, React, pentest, réponse à incident.",
   },
 
   profile: {
@@ -122,9 +122,142 @@ const fr = {
   manifesto:
     'Je [conçois des produits] full-stack, du backend NestJS aux interfaces React. Mais un bon produit ne suffit pas : il doit *tenir face à un attaquant.* Alors j’apprends à penser comme lui, {pour mieux défendre.}',
 
+  /* SkillFang : la scène « à la une ». Les chiffres sont ceux affichés sur skillfang.com. */
+  skillfang: {
+    eyebrow: 'À la une',
+    badge: 'Nouveau · Lancé en décembre 2026',
+    title: ['Skill', 'Fang'],
+    pitch: '100 skills de cyberdéfense pour Claude, Mistral et tout assistant MCP.',
+    text: 'Un produit que j’ai conçu, développé et mis en ligne seul. Un assistant IA sait trier une alerte ou relire une configuration, à condition de ne pas lui confier le nom du client : chaque skill le masque sur le poste avant que l’assistant lise un fichier, puis le rétablit dans le livrable.',
+    stats: [
+      { value: '100', label: 'skills défensifs, chacun avec son script et son jeu d’essai' },
+      { value: '0 / 851', label: 'valeur client fictive restée lisible au dernier build' },
+      { value: '179', label: 'essais du moteur de masque, rejoués à chaque build' },
+    ],
+    pillars: [
+      {
+        icon: 'shield',
+        title: 'Un masque local',
+        text: 'Noms, domaines, comptes et adresses deviennent des pseudonymes stables avant la lecture, puis reviennent dans le rapport. Python, sans aucun import réseau.',
+        tags: ['Python', 'Pseudonymisation'],
+      },
+      {
+        icon: 'terminal',
+        title: 'Un serveur MCP',
+        text: 'L’assistant cherche parmi les 100 skills celui qui convient et le charge. Le serveur refuse toute recherche qui ressemble à une donnée client.',
+        tags: ['MCP', 'Cloudflare Workers', 'TypeScript'],
+      },
+      {
+        icon: 'shieldCheck',
+        title: 'Un build qui prouve',
+        text: 'Chaque démonstration est rejouée sous masque : le catalogue refuse de se construire si une seule valeur du client reste lisible.',
+        tags: ['CI', 'Tests', 'SHA-256'],
+      },
+      {
+        icon: 'globe',
+        title: 'Une boutique en 20 langues',
+        text: 'React et Vite, paiement par Polar, sans compte ni cookie.',
+        tags: ['React', 'Vite', 'Polar'],
+      },
+    ],
+    demo: {
+      left: 'votre poste',
+      right: 'ce que lit l’assistant',
+      rows: [
+        ['client', 'Banque Ostrelis', 'Client01'],
+        ['hôte', 'PC-COMPTA-04', 'machine01'],
+        ['compte', 'm.durand', 'account01'],
+        ['adresse', '198.51.100.14', '240.0.1.14'],
+        ['domaine', 'ostrelis.example', 'client01.invalid'],
+      ] as [string, string, string][],
+      cmd: 'masque.py retablir rapport.md',
+      result: 'rapport.clair.md : vraies valeurs rétablies sur le poste',
+    },
+    cta: 'Découvrir skillfang.com',
+    status: 'En ligne · code privé',
+    note: 'Données d’exemple fictives. Pseudonymisation, pas anonymisation : la table de correspondance ne quitte pas le poste.',
+  },
+
+  /* « Sur l'établi » : ce qui n'a pas (encore) sa carte. Pas de nom ni de lien :
+     code privé, nom provisoire ou projet d'équipe. */
+  workbench: {
+    eyebrow: 'Sur l’établi',
+    title: ['Sur l’établi.', ' Ce qui n’a pas encore sa carte.'],
+    subtitle: 'Prototypes, projets d’équipe et outils en cours. Le code est privé ou pas encore prêt à être montré : je vous en fais volontiers la démo en entretien.',
+    items: [
+      {
+        tag: 'secure',
+        status: 'En cours',
+        title: 'Audit de forensic readiness',
+        text: 'La télémétrie Windows et Active Directory suffira-t-elle pour enquêter le jour de l’incident ? Le socle, en lecture seule et hors ligne, est livré et testé sur 5 versions de Python ; les premiers contrôles arrivent.',
+        stack: ['Python', 'Windows', 'Active Directory'],
+      },
+      {
+        tag: 'break',
+        status: 'En pause',
+        title: 'API de facturation électronique',
+        text: 'Validation EN 16931 et génération Factur-X pour la réforme française, puis un test d’intrusion de mon propre code : 7 correctifs, dont une faille de gravité haute.',
+        stack: ['FastAPI', 'PostgreSQL', 'Factur-X'],
+      },
+      {
+        tag: 'build',
+        status: 'En équipe',
+        title: 'Capteur urbain, simulé de bout en bout',
+        text: 'Projet d’équipe EPITECH : du firmware ESP32-S3 à l’application Next.js, avec une vie privée pensée dès la conception (k-anonymat, signatures ECDSA).',
+        stack: ['C', 'FastAPI', 'Next.js', 'MQTT'],
+      },
+      {
+        tag: 'secure',
+        status: 'Usage perso',
+        title: 'Assistant vocal sur Claude Code',
+        text: 'Pour macOS, avec une reconnaissance vocale 100 % locale, et pensé contre l’injection de prompt : 40 menaces documentées, chacune reliée à ses tests.',
+        stack: ['Python', 'Electron', 'Sécurité des LLM'],
+      },
+      {
+        tag: 'build',
+        status: 'Module IoT',
+        title: 'Banc de test ESP32',
+        text: 'Il flashe et vérifie seul les 15 étapes du firmware d’un capteur de qualité de l’air, sur Windows, macOS et Linux : 15/15 sur carte réelle.',
+        stack: ['ESP32', 'Python', 'PlatformIO'],
+      },
+    ],
+  },
+
+  /* Confidentialité & mentions légales (fenêtre ouverte depuis le pied de page).
+     Décrit ce que fait réellement le site : à tenir à jour si un service change. */
+  privacy: {
+    title: 'Confidentialité & mentions légales',
+    updated: 'Mise à jour : décembre 2026',
+    close: 'Fermer',
+    sections: [
+      { title: 'Éditeur', text: 'Ayman Mazroui, à titre personnel. Contact : aymanmazroui@proton.me.' },
+      { title: 'Hébergeur', text: 'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis.' },
+      {
+        title: 'Mesure d’audience',
+        text: 'Globatics compte les visites, sans cookie et sans identifiant persistant : page vue, provenance, langue, fuseau horaire, taille d’écran, clics, défilement, erreurs et performances. Comme tout serveur, le sien reçoit votre adresse IP et le nom de votre navigateur.',
+      },
+      {
+        title: 'Formulaire de contact',
+        text: 'Votre nom, votre email et votre message me parviennent par email via Resend, uniquement pour vous répondre. Le site n’en garde aucune copie ; votre adresse IP sert pendant 10 minutes à limiter les envois abusifs.',
+      },
+      {
+        title: 'Sur votre appareil',
+        text: 'Aucun cookie. Le navigateur retient seulement la langue choisie, le fait d’avoir vu l’intro, et votre refus de la mesure d’audience si vous l’exprimez ci-dessous.',
+      },
+      {
+        title: 'Vos droits',
+        text: 'Accès, rectification, effacement, opposition : écrivez-moi à l’adresse ci-dessus. Vous pouvez aussi adresser une réclamation à la CNIL.',
+      },
+    ],
+    optOut: 'Ne plus mesurer mes visites',
+    optIn: 'Réactiver la mesure',
+    optedOut: 'Vos visites ne sont plus mesurées sur ce navigateur.',
+    optedIn: 'La mesure d’audience est active sur ce navigateur.',
+  },
+
   stats: [
     { value: 2, suffix: '+', label: "ans d'expérience", hint: 'Dev & sécurité' },
-    { value: 3, suffix: '', label: 'projets open source', hint: 'Portcullis · Latent · SOAR' },
+    { value: 3, suffix: '', label: 'outils au code public', hint: 'Portcullis · Latent · SOAR' },
     { value: 4, suffix: '', label: 'langues parlées', hint: 'FR · AR · EN · DE' },
     { value: 2028, suffix: '', label: 'diplôme EPITECH', hint: 'Expert en IT' },
   ],
@@ -223,21 +356,32 @@ const fr = {
   projects: [
     {
       title: 'Portcullis.',
-      kicker: 'Open source · Python',
+      kicker: 'Code source public · Python',
       description:
-        'Auditeur de sécurité pour infrastructures auto-hébergées. Il analyse vos fichiers docker-compose, détermine ce que chaque service expose vraiment (interne, LAN ou Internet), applique 12 règles anti-erreurs et rend un rapport noté de A à F. 100 % local.',
-      tags: ['Python', 'Docker Compose', 'Traefik · Caddy · nginx', 'GitHub Action', 'Trivy'],
+        'Auditeur de sécurité pour infrastructures auto-hébergées. Il croise vos fichiers docker-compose avec la configuration du reverse proxy, détermine ce que chaque service expose vraiment (interne, LAN ou Internet), applique 12 règles appuyées sur une base de 92 applications et rend un rapport noté de A à F, correctifs proposés en patch. 292 tests, 100 % local par défaut.',
+      tags: ['Python', 'Docker Compose', 'Traefik · Caddy · nginx', 'Trivy', 'DevSecOps'],
       tag: 'break',
-      status: 'open-source',
+      status: 'source-available',
       visual: 'terminal',
       links: projectLinks.portcullis,
+    },
+    {
+      title: 'Prestige Bottles.',
+      kicker: 'Projet EPITECH · Équipe de 6 · Démo en ligne',
+      description:
+        'Estimation de caves à vin fondée uniquement sur des ventes réellement conclues : une fourchette de prix par bouteille, des scores de confiance et de liquidité, et « données insuffisantes » sous 3 ventes comparables. Dans l’équipe, je porte la CI/CD, la sécurité (CSP à nonce, anti brute-force, comptes Supabase) et le pipeline de données sourcées.',
+      tags: ['Next.js', 'NestJS', 'Supabase · PostgreSQL', 'OCR', 'GitHub Actions'],
+      tag: 'build',
+      status: 'team',
+      visual: 'valuation',
+      links: projectLinks.prestige,
     },
     {
       title: 'Latent.',
       kicker: 'Open source · Rust · En développement',
       description:
-        'Outil DFIR qui reconstruit les journaux qu’un attaquant a effacés. Il extrait les enregistrements depuis l’espace non alloué, la mémoire ou des fichiers corrompus, et produit une timeline où chaque événement porte un niveau de confiance.',
-      tags: ['Rust', 'DFIR', 'EVTX', 'MITRE T1070', 'Timeline'],
+        'Outil DFIR qui vise à reconstruire les journaux qu’un attaquant a effacés. Déjà en place : lecture seule vérifiée par empreinte des images disque (E01, VMDK, VHDX, QCOW2, raw), scan parallèle et extraction des blocs EVTX, 105 tests. La résolution des modèles et la timeline notée par niveau de confiance sont en cours.',
+      tags: ['Rust', 'DFIR', 'EVTX', 'MITRE T1070', 'E01 · VMDK · QCOW2'],
       tag: 'secure',
       status: 'wip',
       visual: 'timeline',
@@ -258,10 +402,10 @@ const fr = {
       title: 'Playbooks SOAR.',
       kicker: 'Automatisation SOC · Cortex XSOAR',
       description:
-        '17 playbooks Cortex XSOAR versionnés en YAML : triage de phishing, blocage d’IP, réponse malware, MFA fatigue, voyage impossible… Chacun est documenté et validé contre le schéma officiel.',
-      tags: ['Cortex XSOAR', 'SOAR', 'YAML', 'Python', 'Incident Response'],
+        '17 playbooks Cortex XSOAR versionnés en YAML : triage de phishing, blocage d’IP, réponse malware, MFA fatigue, voyage impossible… Chacun est documenté et validé contre le schéma de playbook de demisto-sdk.',
+      tags: ['Cortex XSOAR', 'SOAR', 'YAML', 'demisto-sdk', 'Incident Response'],
       tag: 'secure',
-      status: 'open-source',
+      status: 'source-available',
       visual: 'flow',
       links: projectLinks.soar,
     },
@@ -287,22 +431,13 @@ const fr = {
       visual: 'shield',
       links: projectLinks.none,
     },
-    {
-      title: 'Prochaine release.',
-      kicker: 'Bientôt · Démo publique',
-      description: 'Un nouveau projet arrive très bientôt, et vous pourrez le tester directement depuis ce portfolio.',
-      tags: ['Release publique', 'Démo testable'],
-      tag: 'build',
-      status: 'soon',
-      visual: 'orb',
-      links: projectLinks.next,
-    },
   ] as Project[],
 
   certifications: certificationsBase.map((c) => ({ ...c, date: 'Janv. 2024' })),
 
   navLinks: [
     { id: 'a-propos', label: 'À propos' },
+    { id: 'skillfang', label: 'SkillFang' },
     { id: 'projets', label: 'Projets' },
     { id: 'competences', label: 'Compétences' },
     { id: 'parcours', label: 'Parcours' },
@@ -322,8 +457,7 @@ const fr = {
     },
     hero: {
       aria: 'Présentation',
-      label: 'Build · Break · Secure',
-      labelYear: ' · Portfolio 2026',
+      announce: 'Nouveau : SkillFang est en ligne',
       contact: 'Me contacter',
       cv: 'Télécharger le CV',
       photoAlt: 'Ayman Mazroui, micro en main, sur scène devant un écran géant',
@@ -345,21 +479,22 @@ const fr = {
     projects: {
       eyebrow: 'Projets',
       title: 'Ce que je construis',
-      subtitle: 'Outils open source, missions en entreprise et une place réservée pour ma prochaine release.',
+      subtitle: 'Outils de sécurité au code public, un projet d’équipe en ligne et des missions en entreprise.',
       demo: 'Tester la démo',
       code: 'Voir le code',
       more: 'En savoir plus',
       status: {
         'open-source': 'Open source',
+        'source-available': 'Code public',
         wip: 'En développement',
         pro: 'Projet professionnel',
-        soon: 'Démo en préparation',
+        team: 'Projet d’équipe',
       },
       moreTitle: 'Plus de code sur GitHub.',
       moreText: 'Expérimentations, outils et projets EPITECH.',
       moreCta: 'Voir mon profil',
       visuals: {
-        latentSource: 'disk.E01 · espace non alloué',
+        latentSource: 'exemple · disk.E01 · espace non alloué',
         latentCount: '1 284 enregistrements',
         latentRows: [
           'Ouverture de session RDP',
@@ -377,7 +512,19 @@ const fr = {
           'Non : clôture faux positif',
           'Notification & escalade',
         ],
-        soon: 'Bientôt disponible',
+        valuation: {
+          sample: 'Exemple fictif',
+          bottle: 'Pauillac · 2015 · 75 cl',
+          range: 'Fourchette estimée',
+          price: '120 – 160 €',
+          confidenceValue: '82 %',
+          confidence: 'Confiance',
+          liquidity: 'Liquidité',
+          high: 'élevée',
+          sales: 'ventes conclues comparables',
+          rare: 'Cuvée rare · 2 ventes',
+          insufficient: 'Données insuffisantes',
+        },
       },
     },
     skills: {
@@ -407,6 +554,7 @@ const fr = {
       title: ['Validé.', ' Pas seulement appris.'],
       subtitle: 'Des parcours pratiques sur TryHackMe, côté offensif comme défensif.',
       profile: 'Voir mon profil TryHackMe',
+      rank: 'Top 2 % des joueurs TryHackMe',
     },
     contact: {
       eyebrow: 'Contact',
@@ -435,6 +583,7 @@ const fr = {
       madeIn: 'Conçu et développé à Strasbourg',
       top: 'Revenir en haut',
       linksAria: 'Liens de pied de page',
+      privacy: 'Confidentialité',
     },
   },
 }
@@ -448,7 +597,7 @@ const en: Content = {
   meta: {
     title: 'Ayman Mazroui · DevSecOps Developer & Cybersecurity',
     description:
-      'Portfolio of Ayman Mazroui, DevSecOps developer and cybersecurity student at EPITECH Strasbourg. NestJS, React, pentesting, CTF & offensive security.',
+      'Portfolio of Ayman Mazroui, DevSecOps developer and cybersecurity student at EPITECH Strasbourg, creator of SkillFang. NestJS, React, pentesting, incident response.',
   },
 
   profile: {
@@ -480,9 +629,137 @@ const en: Content = {
   manifesto:
     'I [design products] end to end, from NestJS backends to React interfaces. But a good product isn’t enough: it has to *hold up against an attacker.* So I learn to think like one, {to defend better.}',
 
+  skillfang: {
+    eyebrow: 'Featured',
+    badge: 'New · Launched December 2026',
+    title: ['Skill', 'Fang'],
+    pitch: '100 cyber defense skills for Claude, Mistral and any MCP assistant.',
+    text: 'A product I designed, built and shipped on my own. An AI assistant can triage an alert or review a config, as long as you don’t hand it the client’s name: each skill masks it on your machine before the assistant reads a file, then puts it back in the deliverable.',
+    stats: [
+      { value: '100', label: 'defensive skills, each with its script and test dataset' },
+      { value: '0 / 851', label: 'fictional client values left readable in the latest build' },
+      { value: '179', label: 'mask engine tests, replayed on every build' },
+    ],
+    pillars: [
+      {
+        icon: 'shield',
+        title: 'A local mask',
+        text: 'Names, domains, accounts and addresses become stable pseudonyms before anything is read, then come back in the report. Python, with no network imports.',
+        tags: ['Python', 'Pseudonymisation'],
+      },
+      {
+        icon: 'terminal',
+        title: 'An MCP server',
+        text: 'The assistant searches the 100 skills for the right one and loads it. The server rejects any query that looks like client data.',
+        tags: ['MCP', 'Cloudflare Workers', 'TypeScript'],
+      },
+      {
+        icon: 'shieldCheck',
+        title: 'A build that proves it',
+        text: 'Every demo is replayed under the mask: the catalog refuses to build if a single client value is left readable.',
+        tags: ['CI', 'Tests', 'SHA-256'],
+      },
+      {
+        icon: 'globe',
+        title: 'A shop in 20 languages',
+        text: 'React and Vite, payments through Polar, no account and no cookies.',
+        tags: ['React', 'Vite', 'Polar'],
+      },
+    ],
+    demo: {
+      left: 'your machine',
+      right: 'what the assistant reads',
+      rows: [
+        ['client', 'Banque Ostrelis', 'Client01'],
+        ['host', 'PC-COMPTA-04', 'machine01'],
+        ['account', 'm.durand', 'account01'],
+        ['address', '198.51.100.14', '240.0.1.14'],
+        ['domain', 'ostrelis.example', 'client01.invalid'],
+      ],
+      cmd: 'masque.py retablir report.md',
+      result: 'report.clair.md: real values restored on your machine',
+    },
+    cta: 'Visit skillfang.com',
+    status: 'Live · private code',
+    note: 'Fictional sample data. Pseudonymisation, not anonymisation: the mapping table never leaves your machine.',
+  },
+
+  workbench: {
+    eyebrow: 'On the workbench',
+    title: ['On the workbench.', ' What doesn’t have its card yet.'],
+    subtitle: 'Prototypes, team projects and tools in progress. The code is private or not ready to show yet: I’m happy to demo them in an interview.',
+    items: [
+      {
+        tag: 'secure',
+        status: 'In progress',
+        title: 'Forensic readiness audit',
+        text: 'Will Windows and Active Directory telemetry be enough to investigate on the day of the incident? The read-only, offline foundation is shipped and tested on 5 Python versions; the first checks are next.',
+        stack: ['Python', 'Windows', 'Active Directory'],
+      },
+      {
+        tag: 'break',
+        status: 'Paused',
+        title: 'E-invoicing API',
+        text: 'EN 16931 validation and Factur-X generation for France’s reform, then a pentest of my own code: 7 fixes, including a high-severity flaw.',
+        stack: ['FastAPI', 'PostgreSQL', 'Factur-X'],
+      },
+      {
+        tag: 'build',
+        status: 'Team',
+        title: 'Urban sensor, simulated end to end',
+        text: 'EPITECH team project: from ESP32-S3 firmware to the Next.js app, private by design (k-anonymity, ECDSA signatures).',
+        stack: ['C', 'FastAPI', 'Next.js', 'MQTT'],
+      },
+      {
+        tag: 'secure',
+        status: 'Personal use',
+        title: 'Voice assistant on Claude Code',
+        text: 'For macOS, with fully local speech recognition, and designed against prompt injection: 40 documented threats, each tied to its tests.',
+        stack: ['Python', 'Electron', 'LLM security'],
+      },
+      {
+        tag: 'build',
+        status: 'IoT module',
+        title: 'ESP32 test bench',
+        text: 'It flashes and checks all 15 firmware stages of an air-quality sensor on its own, on Windows, macOS and Linux: 15/15 on real hardware.',
+        stack: ['ESP32', 'Python', 'PlatformIO'],
+      },
+    ],
+  },
+
+  privacy: {
+    title: 'Privacy & legal notice',
+    updated: 'Updated: December 2026',
+    close: 'Close',
+    sections: [
+      { title: 'Publisher', text: 'Ayman Mazroui, in a personal capacity. Contact: aymanmazroui@proton.me.' },
+      { title: 'Host', text: 'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, United States.' },
+      {
+        title: 'Audience measurement',
+        text: 'Globatics counts visits, with no cookie and no persistent identifier: page viewed, referrer, language, time zone, screen size, clicks, scrolling, errors and performance. Like any server, it receives your IP address and browser name.',
+      },
+      {
+        title: 'Contact form',
+        text: 'Your name, email and message reach me by email through Resend, only so I can reply. The site keeps no copy; your IP address is used for 10 minutes to limit abusive sending.',
+      },
+      {
+        title: 'On your device',
+        text: 'No cookies. Your browser only remembers the language you picked, that you saw the intro, and your opt-out from audience measurement if you choose it below.',
+      },
+      {
+        title: 'Your rights',
+        text: 'Access, rectification, erasure, objection: email me at the address above. You can also lodge a complaint with the CNIL (French data protection authority).',
+      },
+    ],
+    optOut: 'Stop measuring my visits',
+    optIn: 'Turn measurement back on',
+    optedOut: 'Your visits are no longer measured in this browser.',
+    optedIn: 'Audience measurement is active in this browser.',
+  },
+
   stats: [
     { value: 2, suffix: '+', label: 'years of experience', hint: 'Dev & security' },
-    { value: 3, suffix: '', label: 'open source projects', hint: 'Portcullis · Latent · SOAR' },
+    { value: 3, suffix: '', label: 'public-code tools', hint: 'Portcullis · Latent · SOAR' },
     { value: 4, suffix: '', label: 'languages spoken', hint: 'FR · AR · EN · DE' },
     { value: 2028, suffix: '', label: 'EPITECH degree', hint: 'IT Expert (MSc level)' },
   ],
@@ -581,21 +858,32 @@ const en: Content = {
   projects: [
     {
       title: 'Portcullis.',
-      kicker: 'Open source · Python',
+      kicker: 'Source-available · Python',
       description:
-        'Security auditor for self-hosted infrastructures. It analyses your docker-compose files, works out what each service really exposes (internal, LAN or Internet), runs 12 foot-gun checks and produces a report graded A to F. 100% local.',
-      tags: ['Python', 'Docker Compose', 'Traefik · Caddy · nginx', 'GitHub Action', 'Trivy'],
+        'Security auditor for self-hosted infrastructures. It cross-checks your docker-compose files against the reverse-proxy configuration, works out what each service really exposes (internal, LAN or Internet), runs 12 checks backed by a 92-app knowledge base and produces an A-to-F report, with suggested fixes as patches. 292 tests, local-only by default.',
+      tags: ['Python', 'Docker Compose', 'Traefik · Caddy · nginx', 'Trivy', 'DevSecOps'],
       tag: 'break',
-      status: 'open-source',
+      status: 'source-available',
       visual: 'terminal',
       links: projectLinks.portcullis,
+    },
+    {
+      title: 'Prestige Bottles.',
+      kicker: 'EPITECH project · Team of 6 · Live demo',
+      description:
+        'Wine cellar valuation built only on sales that actually closed: a price range per bottle, confidence and liquidity scores, and “insufficient data” below 3 comparable sales. On the team, I own the CI/CD, the security (nonce-based CSP, brute-force protection, Supabase accounts) and the sourced data pipeline.',
+      tags: ['Next.js', 'NestJS', 'Supabase · PostgreSQL', 'OCR', 'GitHub Actions'],
+      tag: 'build',
+      status: 'team',
+      visual: 'valuation',
+      links: projectLinks.prestige,
     },
     {
       title: 'Latent.',
       kicker: 'Open source · Rust · In development',
       description:
-        'DFIR tool that rebuilds the event logs an attacker wiped. It carves records out of unallocated space, memory or corrupted files, and produces a timeline where every event carries a confidence level.',
-      tags: ['Rust', 'DFIR', 'EVTX', 'MITRE T1070', 'Timeline'],
+        'DFIR tool aiming to rebuild the event logs an attacker wiped. Already working: read-only, hash-verified disk image access (E01, VMDK, VHDX, QCOW2, raw), parallel scanning and EVTX chunk carving, 105 tests. Template resolution and the confidence-graded timeline are in progress.',
+      tags: ['Rust', 'DFIR', 'EVTX', 'MITRE T1070', 'E01 · VMDK · QCOW2'],
       tag: 'secure',
       status: 'wip',
       visual: 'timeline',
@@ -616,10 +904,10 @@ const en: Content = {
       title: 'SOAR Playbooks.',
       kicker: 'SOC automation · Cortex XSOAR',
       description:
-        '17 Cortex XSOAR playbooks versioned as YAML: phishing triage, IP blocking, malware response, MFA fatigue, impossible travel… Each one is documented and validated against the official schema.',
-      tags: ['Cortex XSOAR', 'SOAR', 'YAML', 'Python', 'Incident Response'],
+        '17 Cortex XSOAR playbooks versioned as YAML: phishing triage, IP blocking, malware response, MFA fatigue, impossible travel… Each one is documented and validated against the demisto-sdk playbook schema.',
+      tags: ['Cortex XSOAR', 'SOAR', 'YAML', 'demisto-sdk', 'Incident Response'],
       tag: 'secure',
-      status: 'open-source',
+      status: 'source-available',
       visual: 'flow',
       links: projectLinks.soar,
     },
@@ -644,22 +932,13 @@ const en: Content = {
       visual: 'shield',
       links: projectLinks.none,
     },
-    {
-      title: 'Next release.',
-      kicker: 'Coming soon · Public demo',
-      description: 'A new project is on its way, and you’ll be able to try it right here from this portfolio.',
-      tags: ['Public release', 'Live demo'],
-      tag: 'build',
-      status: 'soon',
-      visual: 'orb',
-      links: projectLinks.next,
-    },
   ],
 
   certifications: certificationsBase.map((c) => ({ ...c, date: 'Jan. 2024' })),
 
   navLinks: [
     { id: 'a-propos', label: 'About' },
+    { id: 'skillfang', label: 'SkillFang' },
     { id: 'projets', label: 'Projects' },
     { id: 'competences', label: 'Skills' },
     { id: 'parcours', label: 'Journey' },
@@ -678,8 +957,7 @@ const en: Content = {
     },
     hero: {
       aria: 'Introduction',
-      label: 'Build · Break · Secure',
-      labelYear: ' · Portfolio 2026',
+      announce: 'New: SkillFang is live',
       contact: 'Get in touch',
       cv: 'Download CV (FR)',
       photoAlt: 'Ayman Mazroui on stage, holding a microphone in front of a giant screen',
@@ -701,21 +979,22 @@ const en: Content = {
     projects: {
       eyebrow: 'Projects',
       title: 'What I build',
-      subtitle: 'Open source tools, real-world missions and a spot saved for my next release.',
+      subtitle: 'Public-code security tools, a live team project and real-world missions.',
       demo: 'Try the demo',
       code: 'View code',
       more: 'Learn more',
       status: {
         'open-source': 'Open source',
+        'source-available': 'Source-available',
         wip: 'In development',
         pro: 'Professional project',
-        soon: 'Demo in the works',
+        team: 'Team project',
       },
       moreTitle: 'More code on GitHub.',
       moreText: 'Experiments, tools and EPITECH projects.',
       moreCta: 'See my profile',
       visuals: {
-        latentSource: 'disk.E01 · unallocated space',
+        latentSource: 'sample · disk.E01 · unallocated space',
         latentCount: '1,284 records',
         latentRows: [
           'RDP logon',
@@ -733,7 +1012,19 @@ const en: Content = {
           'No: close as false positive',
           'Notify & escalate',
         ],
-        soon: 'Coming soon',
+        valuation: {
+          sample: 'Fictional sample',
+          bottle: 'Pauillac · 2015 · 75 cl',
+          range: 'Estimated range',
+          price: '€120–160',
+          confidenceValue: '82%',
+          confidence: 'Confidence',
+          liquidity: 'Liquidity',
+          high: 'high',
+          sales: 'comparable closed sales',
+          rare: 'Rare cuvée · 2 sales',
+          insufficient: 'Insufficient data',
+        },
       },
     },
     skills: {
@@ -760,6 +1051,7 @@ const en: Content = {
       title: ['Proven.', ' Not just learned.'],
       subtitle: 'Hands-on TryHackMe paths, on both the offensive and defensive side.',
       profile: 'See my TryHackMe profile',
+      rank: 'Top 2% of TryHackMe players',
     },
     contact: {
       eyebrow: 'Contact',
@@ -788,6 +1080,7 @@ const en: Content = {
       madeIn: 'Designed and built in Strasbourg',
       top: 'Back to top',
       linksAria: 'Footer links',
+      privacy: 'Privacy',
     },
   },
 }
