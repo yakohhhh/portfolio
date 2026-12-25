@@ -41,6 +41,11 @@ const clean = (v: unknown, max: number) =>
 
 function rateLimited(ip: string) {
   const now = Date.now()
+  // Purge : aucune adresse n'est gardée au-delà de la fenêtre (10 minutes),
+  // comme l'annonce la page Confidentialité.
+  for (const [key, times] of hits) {
+    if (!times.length || now - times[times.length - 1] >= RATE.windowMs) hits.delete(key)
+  }
   const recent = (hits.get(ip) || []).filter((t) => now - t < RATE.windowMs)
   recent.push(now)
   hits.set(ip, recent)

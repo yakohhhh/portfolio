@@ -69,6 +69,7 @@ const certificationsBase = [
     badge: 'PT',
     tone: 'break' as const,
     url: 'https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-PJVTY4QWSQ.png',
+    date: { fr: 'Août 2024', en: 'Aug. 2024' },
   },
   {
     name: 'SOC Level 1',
@@ -77,6 +78,7 @@ const certificationsBase = [
     badge: 'SOC',
     tone: 'build' as const,
     url: 'https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-TJJAF9UBT6.png',
+    date: { fr: 'Sept. 2024', en: 'Sep. 2024' },
   },
 ]
 
@@ -203,8 +205,8 @@ const fr = {
         tag: 'build',
         status: 'En équipe',
         title: 'Capteur urbain, simulé de bout en bout',
-        text: 'Projet d’équipe EPITECH : du firmware ESP32-S3 à l’application Next.js, avec une vie privée pensée dès la conception (k-anonymat, signatures ECDSA).',
-        stack: ['C', 'FastAPI', 'Next.js', 'MQTT'],
+        text: 'Projet d’équipe EPITECH : du firmware ESP32-S3 à l’application Next.js, avec une vie privée pensée dès la conception (trajets rognés, k-anonymat) et des alertes signées ECDSA.',
+        stack: ['C', 'BLE', 'FastAPI', 'Next.js'],
       },
       {
         tag: 'secure',
@@ -230,28 +232,38 @@ const fr = {
     updated: 'Mise à jour : décembre 2026',
     close: 'Fermer',
     sections: [
-      { title: 'Éditeur', text: 'Ayman Mazroui, à titre personnel. Contact : aymanmazroui@proton.me.' },
-      { title: 'Hébergeur', text: 'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis.' },
+      {
+        title: 'Éditeur',
+        text: 'Ayman Mazroui, à titre personnel. Contact : aymanmazroui@proton.me.',
+      },
+      {
+        title: 'Hébergeur',
+        text: 'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Comme tout hébergeur, il traite votre adresse IP pour servir les pages et protéger le site.',
+      },
       {
         title: 'Mesure d’audience',
-        text: 'Globatics compte les visites, sans cookie et sans identifiant persistant : page vue, provenance, langue, fuseau horaire, taille d’écran, clics, défilement, erreurs et performances. Comme tout serveur, le sien reçoit votre adresse IP et le nom de votre navigateur.',
+        text: 'Globatics (éditeur : PENRA, Strasbourg) compte les visites sans cookie ni identifiant persistant. Il reçoit la page vue et son titre, la provenance, la langue, le fuseau horaire, la taille d’écran, le temps passé, les clics (début du texte cliqué, chiffres et emails masqués), le défilement, les liens sortants, l’envoi du formulaire (jamais son contenu), les erreurs et les performances. Votre adresse IP n’est traitée qu’en mémoire, jamais enregistrée ; les données sont hébergées dans l’Union européenne (Francfort). Base légale : mon intérêt légitime à connaître l’audience du site. Conservation : 25 mois au plus.',
       },
       {
         title: 'Formulaire de contact',
-        text: 'Votre nom, votre email et votre message me parviennent par email via Resend, uniquement pour vous répondre. Le site n’en garde aucune copie ; votre adresse IP sert pendant 10 minutes à limiter les envois abusifs.',
+        text: 'Votre nom, votre email et votre message me parviennent par email via Resend, uniquement pour vous répondre. Le site n’en garde aucune copie ; je conserve nos échanges 3 ans au plus après le dernier message. Votre adresse IP, gardée en mémoire 10 minutes et jamais enregistrée, sert à limiter les envois abusifs. Base légale : mon intérêt légitime à répondre à votre demande.',
+      },
+      {
+        title: 'Transferts hors de l’UE',
+        text: 'Vercel et Resend sont établis aux États-Unis. Ces transferts sont encadrés par les clauses contractuelles types de la Commission européenne ou par le Data Privacy Framework UE – États-Unis.',
       },
       {
         title: 'Sur votre appareil',
-        text: 'Aucun cookie. Le navigateur retient seulement la langue choisie, le fait d’avoir vu l’intro, et votre refus de la mesure d’audience si vous l’exprimez ci-dessous.',
+        text: 'Aucun cookie. Le navigateur retient seulement la langue choisie, le fait d’avoir vu l’intro, et votre refus de la mesure d’audience si vous l’exprimez ci-dessous. Le signal « Do Not Track » est respecté.',
       },
       {
         title: 'Vos droits',
-        text: 'Accès, rectification, effacement, opposition : écrivez-moi à l’adresse ci-dessus. Vous pouvez aussi adresser une réclamation à la CNIL.',
+        text: 'Accès, rectification, effacement, limitation, opposition et portabilité : écrivez-moi à l’adresse ci-dessus. Vous pouvez aussi adresser une réclamation à la CNIL.',
       },
     ],
     optOut: 'Ne plus mesurer mes visites',
     optIn: 'Réactiver la mesure',
-    optedOut: 'Vos visites ne sont plus mesurées sur ce navigateur.',
+    optedOut: 'Vos visites ne sont plus mesurées sur ce navigateur : le script se charge encore, mais n’envoie plus rien.',
     optedIn: 'La mesure d’audience est active sur ce navigateur.',
   },
 
@@ -369,7 +381,7 @@ const fr = {
       title: 'Prestige Bottles.',
       kicker: 'Projet EPITECH · Équipe de 6 · Démo en ligne',
       description:
-        'Estimation de caves à vin fondée uniquement sur des ventes réellement conclues : une fourchette de prix par bouteille, des scores de confiance et de liquidité, et « données insuffisantes » sous 3 ventes comparables. Dans l’équipe, je porte la CI/CD, la sécurité (CSP à nonce, anti brute-force, comptes Supabase) et le pipeline de données sourcées.',
+        'Estimation de caves à vin fondée uniquement sur des ventes réellement conclues : une fourchette de prix par bouteille, des scores de confiance et de liquidité, et « données insuffisantes » sous 3 ventes comparables. Dans l’équipe, j’ai mis en place la CI/CD, la CSP à nonce et les comptes Supabase, durci l’anti brute-force, et je porte le pipeline de données sourcées.',
       tags: ['Next.js', 'NestJS', 'Supabase · PostgreSQL', 'OCR', 'GitHub Actions'],
       tag: 'build',
       status: 'team',
@@ -433,7 +445,7 @@ const fr = {
     },
   ] as Project[],
 
-  certifications: certificationsBase.map((c) => ({ ...c, date: 'Janv. 2024' })),
+  certifications: certificationsBase.map((c) => ({ ...c, date: c.date.fr })),
 
   navLinks: [
     { id: 'a-propos', label: 'À propos' },
@@ -707,8 +719,8 @@ const en: Content = {
         tag: 'build',
         status: 'Team',
         title: 'Urban sensor, simulated end to end',
-        text: 'EPITECH team project: from ESP32-S3 firmware to the Next.js app, private by design (k-anonymity, ECDSA signatures).',
-        stack: ['C', 'FastAPI', 'Next.js', 'MQTT'],
+        text: 'EPITECH team project: from ESP32-S3 firmware to the Next.js app, private by design (trimmed trips, k-anonymity), with ECDSA-signed hazard flags.',
+        stack: ['C', 'BLE', 'FastAPI', 'Next.js'],
       },
       {
         tag: 'secure',
@@ -732,28 +744,38 @@ const en: Content = {
     updated: 'Updated: December 2026',
     close: 'Close',
     sections: [
-      { title: 'Publisher', text: 'Ayman Mazroui, in a personal capacity. Contact: aymanmazroui@proton.me.' },
-      { title: 'Host', text: 'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, United States.' },
+      {
+        title: 'Publisher',
+        text: 'Ayman Mazroui, in a personal capacity. Contact: aymanmazroui@proton.me.',
+      },
+      {
+        title: 'Host',
+        text: 'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, United States. Like any host, it processes your IP address to serve pages and protect the site.',
+      },
       {
         title: 'Audience measurement',
-        text: 'Globatics counts visits, with no cookie and no persistent identifier: page viewed, referrer, language, time zone, screen size, clicks, scrolling, errors and performance. Like any server, it receives your IP address and browser name.',
+        text: 'Globatics (publisher: PENRA, Strasbourg, France) counts visits with no cookie and no persistent identifier. It receives the page viewed and its title, referrer, language, time zone, screen size, time on page, clicks (start of the clicked text, with digits and emails masked), scrolling, outbound links, form submission (never its content), errors and performance. Your IP address is only processed in memory and never stored; data is hosted in the European Union (Frankfurt). Legal basis: my legitimate interest in knowing the site’s audience. Retention: 25 months at most.',
       },
       {
         title: 'Contact form',
-        text: 'Your name, email and message reach me by email through Resend, only so I can reply. The site keeps no copy; your IP address is used for 10 minutes to limit abusive sending.',
+        text: 'Your name, email and message reach me by email through Resend, only so I can reply. The site keeps no copy; I keep our conversation for at most 3 years after the last message. Your IP address, held in memory for 10 minutes and never stored, is used to limit abusive sending. Legal basis: my legitimate interest in answering your request.',
+      },
+      {
+        title: 'Transfers outside the EU',
+        text: 'Vercel and Resend are based in the United States. These transfers are covered by the European Commission’s standard contractual clauses or by the EU–US Data Privacy Framework.',
       },
       {
         title: 'On your device',
-        text: 'No cookies. Your browser only remembers the language you picked, that you saw the intro, and your opt-out from audience measurement if you choose it below.',
+        text: 'No cookies. Your browser only remembers the language you picked, that you saw the intro, and your opt-out from audience measurement if you choose it below. The Do Not Track signal is respected.',
       },
       {
         title: 'Your rights',
-        text: 'Access, rectification, erasure, objection: email me at the address above. You can also lodge a complaint with the CNIL (French data protection authority).',
+        text: 'Access, rectification, erasure, restriction, objection and portability: email me at the address above. You can also lodge a complaint with the CNIL (French data protection authority).',
       },
     ],
     optOut: 'Stop measuring my visits',
     optIn: 'Turn measurement back on',
-    optedOut: 'Your visits are no longer measured in this browser.',
+    optedOut: 'Your visits are no longer measured in this browser: the script still loads but sends nothing.',
     optedIn: 'Audience measurement is active in this browser.',
   },
 
@@ -871,7 +893,7 @@ const en: Content = {
       title: 'Prestige Bottles.',
       kicker: 'EPITECH project · Team of 6 · Live demo',
       description:
-        'Wine cellar valuation built only on sales that actually closed: a price range per bottle, confidence and liquidity scores, and “insufficient data” below 3 comparable sales. On the team, I own the CI/CD, the security (nonce-based CSP, brute-force protection, Supabase accounts) and the sourced data pipeline.',
+        'Wine cellar valuation built only on sales that actually closed: a price range per bottle, confidence and liquidity scores, and “insufficient data” below 3 comparable sales. On the team, I set up the CI/CD, the nonce-based CSP and Supabase accounts, hardened the brute-force protection, and own the sourced data pipeline.',
       tags: ['Next.js', 'NestJS', 'Supabase · PostgreSQL', 'OCR', 'GitHub Actions'],
       tag: 'build',
       status: 'team',
@@ -934,7 +956,7 @@ const en: Content = {
     },
   ],
 
-  certifications: certificationsBase.map((c) => ({ ...c, date: 'Jan. 2024' })),
+  certifications: certificationsBase.map((c) => ({ ...c, date: c.date.en })),
 
   navLinks: [
     { id: 'a-propos', label: 'About' },

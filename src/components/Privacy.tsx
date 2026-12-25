@@ -33,6 +33,26 @@ export default function PrivacyLink({ className = '' }: { className?: string }) 
     dialog.current?.showModal()
   }
 
+  /* Le script écoute les clics sur document, avant React : on écrit le refus dès
+     l'appui pour que le clic sur ce bouton ne soit lui-même jamais envoyé.
+     (Dans l'autre sens, la clé est encore présente au moment du clic.) */
+  const arm = () => {
+    if (optedOut) return
+    try {
+      localStorage.setItem(IGNORE_KEY, 'true')
+    } catch {
+      /* stockage indisponible */
+    }
+  }
+  const disarm = () => {
+    if (optedOut) return
+    try {
+      localStorage.removeItem(IGNORE_KEY)
+    } catch {
+      /* stockage indisponible */
+    }
+  }
+
   const toggle = () => {
     const next = !optedOut
     try {
@@ -58,6 +78,7 @@ export default function PrivacyLink({ className = '' }: { className?: string }) 
       <dialog
         ref={dialog}
         aria-labelledby="privacy-title"
+        onClose={disarm /* appui commencé sur le bouton mais relâché ailleurs : rien n'a été décidé */}
         onClick={(e) => {
           // Un clic sur le voile (hors du contenu) ferme la fenêtre.
           if (e.target === dialog.current) dialog.current.close()
@@ -98,6 +119,9 @@ export default function PrivacyLink({ className = '' }: { className?: string }) 
               <button
                 type="button"
                 onClick={toggle}
+                onPointerDown={arm}
+                onPointerCancel={disarm}
+                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && arm()}
                 className="shrink-0 rounded-full border border-white/15 px-4 py-2 text-[14px] font-medium text-white transition-colors hover:border-white/40"
               >
                 {optedOut ? t.optIn : t.optOut}
