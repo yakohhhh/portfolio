@@ -22,14 +22,14 @@ function MaskDemo() {
       />
       <div className="relative overflow-hidden rounded-2xl border border-[#2a3a66] bg-[#0a1124]/90 shadow-[0_40px_120px_-40px_rgba(47,123,255,0.55)] backdrop-blur">
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-[#1d2a4d] px-4 py-3.5 font-mono text-[11.5px] sm:px-5 sm:text-[12.5px]">
-          <span className="text-white/45">{d.left}</span>
+          <span className="text-white/60">{d.left}</span>
           <span />
           <span className="text-right text-[#74aeff]">{d.right}</span>
         </div>
         <ul className="divide-y divide-[#16213f] font-mono text-[12px] sm:text-[13.5px]">
           {d.rows.map(([label, real, alias], k) => (
             <li key={label} className="mask-row grid grid-cols-[1fr_auto_auto] items-center gap-2.5 px-4 py-3 sm:grid-cols-[84px_1fr_auto_auto] sm:gap-3 sm:px-5" style={i(k)}>
-              <span className="hidden text-white/35 sm:inline">{label}</span>
+              <span className="hidden text-white/55 sm:inline">{label}</span>
               <span className="mask-real relative min-w-0 max-w-full justify-self-start truncate text-white/85">{real}</span>
               <span className="mask-arrow text-[#4f8dff]" aria-hidden="true">
                 →
@@ -95,12 +95,11 @@ export default function SkillFang() {
             <Reveal delay={0.24}>
               <dl className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
                 {t.stats.map((s) => (
-                  <div key={s.value} className="flex items-center gap-4 rounded-2xl border border-[#1d2a4d] bg-[#0a1124]/70 px-4 py-3.5 sm:block sm:p-5">
-                    <dt className="sr-only">{s.label}</dt>
-                    <dd className="min-w-[92px] whitespace-nowrap font-display text-[clamp(24px,2.6vw,36px)] font-semibold leading-none tracking-[-0.04em] text-white sm:min-w-0">
+                  <div key={s.value} className="flex items-center gap-4 rounded-2xl border border-[#1d2a4d] bg-[#0a1124]/70 px-4 py-3.5 sm:flex-col sm:items-start sm:gap-0 sm:p-5">
+                    <dt className="order-2 text-[13.5px] leading-snug text-[#8b94aa] sm:mt-2">{s.label}</dt>
+                    <dd className="order-1 min-w-[92px] whitespace-nowrap font-display text-[clamp(24px,2.6vw,36px)] font-semibold leading-none tracking-[-0.04em] text-white sm:min-w-0">
                       {s.value}
                     </dd>
-                    <dd className="text-[13.5px] leading-snug text-[#8b94aa] sm:mt-2">{s.label}</dd>
                   </div>
                 ))}
               </dl>
@@ -119,7 +118,7 @@ export default function SkillFang() {
 
           <Reveal variant="scale" delay={0.1}>
             <MaskDemo />
-            <p className="mt-4 text-center text-[13px] text-white/40">{t.note}</p>
+            <p className="mt-4 text-center text-[13px] text-white/60">{t.note}</p>
           </Reveal>
         </div>
 

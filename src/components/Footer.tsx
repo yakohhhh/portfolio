@@ -58,7 +58,7 @@ export default function Footer() {
           <span>
             © {new Date().getFullYear()} {profile.name} · {t.madeIn}
           </span>
-          <PrivacyLink className="uppercase tracking-[inherit] text-white/45" />
+          <PrivacyLink className="uppercase tracking-[inherit] text-white/60" />
         </div>
       </div>
     </footer>

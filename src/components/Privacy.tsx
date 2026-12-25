@@ -25,12 +25,20 @@ const isOptedOut = () => {
 export default function PrivacyLink({ className = '' }: { className?: string }) {
   const t = useContent().privacy
   const dialog = useRef<HTMLDialogElement>(null)
+  const pressedOnBackdrop = useRef(false)
   const [optedOut, setOptedOut] = useState(false)
   const label = useContent().ui.footer.privacy
 
   const open = () => {
     setOptedOut(isOptedOut())
     dialog.current?.showModal()
+    // La page ne défile plus derrière la fenêtre (comme pour le menu mobile).
+    document.documentElement.style.overflow = 'hidden'
+  }
+
+  const onClose = () => {
+    document.documentElement.style.overflow = ''
+    disarm() // appui commencé sur le bouton de refus mais relâché ailleurs : rien n'a été décidé
   }
 
   /* Le script écoute les clics sur document, avant React : on écrit le refus dès
@@ -78,10 +86,15 @@ export default function PrivacyLink({ className = '' }: { className?: string }) 
       <dialog
         ref={dialog}
         aria-labelledby="privacy-title"
-        onClose={disarm /* appui commencé sur le bouton mais relâché ailleurs : rien n'a été décidé */}
+        onClose={onClose}
+        onPointerDown={(e) => {
+          pressedOnBackdrop.current = e.target === dialog.current
+        }}
         onClick={(e) => {
-          // Un clic sur le voile (hors du contenu) ferme la fenêtre.
-          if (e.target === dialog.current) dialog.current.close()
+          // Ferme seulement si l'appui ET le relâchement ont lieu sur le voile :
+          // ni un double-clic sur le lien, ni une sélection de texte qui déborde.
+          if (pressedOnBackdrop.current && e.detail <= 1 && e.target === dialog.current) dialog.current.close()
+          pressedOnBackdrop.current = false
         }}
         className="privacy-dialog m-auto max-h-[min(86svh,760px)] w-[min(92vw,640px)] overflow-hidden rounded-[28px] border border-white/10 bg-[#111114] p-0 text-left font-sans text-[17px] normal-case tracking-normal text-white shadow-2xl"
       >
@@ -91,7 +104,7 @@ export default function PrivacyLink({ className = '' }: { className?: string }) 
               <h2 id="privacy-title" className="font-display text-[24px] font-semibold tracking-[-0.03em]">
                 {t.title}
               </h2>
-              <p className="mt-1 text-[13px] text-white/40">{t.updated}</p>
+              <p className="mt-1 text-[13px] text-white/55">{t.updated}</p>
             </div>
             <button
               type="button"
@@ -106,7 +119,7 @@ export default function PrivacyLink({ className = '' }: { className?: string }) 
             <dl className="space-y-5">
               {t.sections.map((s) => (
                 <div key={s.title}>
-                  <dt className="label !text-[11px] text-white/45">{s.title}</dt>
+                  <dt className="label !text-[11px] text-white/55">{s.title}</dt>
                   <dd className="mt-1.5 text-[15px] leading-relaxed text-[#b4b4bb]">{s.text}</dd>
                 </div>
               ))}

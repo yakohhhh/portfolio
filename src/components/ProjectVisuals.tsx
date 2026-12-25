@@ -394,29 +394,29 @@ export function VisualValuation() {
   const sales = [112, 118, 124, 127, 131, 133, 138, 141, 144, 149, 152, 156, 158, 163]
   const pos = (x: number) => `${((x - 90) / 100) * 100}%`
   return (
-    <div ref={ref} className={`relative flex h-full w-full items-center justify-center overflow-hidden p-5 sm:p-8 ${inView ? 'is-in' : ''}`}>
+    <div ref={ref} className={`relative flex h-full w-full items-center justify-center overflow-hidden p-4 sm:p-8 ${inView ? 'is-in' : ''}`}>
       <div
         className="pointer-events-none absolute -left-16 -top-20 h-80 w-80 rounded-full opacity-35 blur-3xl"
         style={{ background: 'radial-gradient(circle, #2f7bff, transparent 70%)' }}
       />
-      <div className="seq relative w-full max-w-[480px] space-y-3">
-        <div style={i(0)} className="rounded-2xl border border-white/10 bg-[#0b0b0d] p-5 shadow-2xl">
+      <div className="seq relative w-full max-w-[480px] space-y-2.5 sm:space-y-3">
+        <div style={i(0)} className="rounded-2xl border border-white/10 bg-[#0b0b0d] p-4 shadow-2xl sm:p-5">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <svg viewBox="0 0 24 24" className="h-9 w-9 text-[#6ea2ff]" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+            <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+              <svg viewBox="0 0 24 24" className="h-7 w-7 shrink-0 text-[#6ea2ff] sm:h-9 sm:w-9" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                 <path d="M10 2h4v4.5c0 1.2 2.5 2.6 2.5 6V21a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-8.5c0-3.4 2.5-4.8 2.5-6z" />
                 <path d="M7.5 13.5h9M7.5 18h9" opacity="0.5" />
               </svg>
-              <span className="text-[13.5px] text-white/85">{v.bottle}</span>
+              <span className="whitespace-nowrap text-[12.5px] text-white/85 sm:text-[13.5px]">{v.bottle}</span>
             </div>
-            <span className="rounded-full bg-white/[0.07] px-2 py-0.5 font-mono text-[10px] text-white/45">{v.sample}</span>
+            <span className="shrink-0 whitespace-nowrap rounded-full bg-white/[0.07] px-2 py-0.5 font-mono text-[10px] text-white/55">{v.sample}</span>
           </div>
-          <p className="mt-5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/40">{v.range}</p>
+          <p className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/50 sm:mt-5">{v.range}</p>
           <p className="mt-1 font-display text-[clamp(28px,3vw,38px)] font-semibold tracking-[-0.04em] text-white">
             {v.price}
           </p>
           {/* Fourchette + ventes conclues */}
-          <div className="relative mt-4 h-8">
+          <div className="relative mt-2 h-7 sm:mt-4 sm:h-8">
             <div className="absolute inset-x-0 top-1/2 h-px bg-white/10" />
             <div
               className="bar-fill absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#2f7bff] to-[#00b2ff]"
@@ -433,7 +433,7 @@ export function VisualValuation() {
           <p className="mt-1 text-[12px] text-white/45">
             <span className="text-white/80">14</span> {v.sales}
           </p>
-          <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-4">
             {[
               { label: v.confidence, value: v.confidenceValue, w: '82%' },
               { label: v.liquidity, value: v.high, w: '74%' },
@@ -450,9 +450,9 @@ export function VisualValuation() {
             ))}
           </div>
         </div>
-        <div style={i(1)} className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#0b0b0d]/80 px-5 py-3.5">
+        <div style={i(1)} className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0b0b0d]/80 px-4 py-2 sm:px-5 sm:py-3.5">
           <span className="text-[13px] text-white/55">{v.rare}</span>
-          <span className="rounded-full bg-[#ff8a3d]/15 px-2.5 py-1 font-mono text-[10.5px] text-[#ffab70]">{v.insufficient}</span>
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-[#ff8a3d]/15 px-2.5 py-1 font-mono text-[10.5px] text-[#ffab70]">{v.insufficient}</span>
         </div>
       </div>
     </div>

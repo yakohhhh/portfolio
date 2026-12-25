@@ -27,7 +27,7 @@ export default function Workbench() {
         />
         <ul className="border-t border-line-dark">
           {t.items.map((it, k) => {
-            const tone = TONE[it.tag as keyof typeof TONE]
+            const tone = TONE[it.tag]
             return (
               <Reveal as="li" key={it.title} delay={k * 0.05} className="border-b border-line-dark">
                 <div className="grid gap-x-10 gap-y-3 py-7 md:grid-cols-[150px_1fr_auto] md:items-baseline md:py-8">
